@@ -364,6 +364,34 @@ a:hover {
     padding-top: 25px;
 }
 
+.social-links {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: var(--primary);
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+.social-links svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
 /* --- Research Section --- */
 .research-concept-title {
     font-family: var(--font-heading);
