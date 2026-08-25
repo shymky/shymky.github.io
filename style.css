@@ -373,6 +373,10 @@ a:hover {
     transition: color 0.3s;
 }
 
+.footer-social + .footer-social {
+    margin-left: 12px;
+}
+
 .footer-social:hover {
     color: var(--accent);
     opacity: 1;
