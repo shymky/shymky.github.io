@@ -8,3 +8,11 @@ Thumbs.db
 .vscode/
 .idea/
 memo*
+# Design references (local only)
+design-refs/
+
+# Lab publication list export (local reference only)
+河口研究室 研究成果.html
+
+# Orca tool working files (drops, browser downloads)
+.orca/

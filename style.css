@@ -545,6 +545,85 @@ a:hover {
     color: var(--accent);
 }
 
+/* 論文タイトルを強調 */
+.pub-title {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Paper / Blog / Program のリンクバッジ */
+.pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* 業績リスト: 1件ごとのまとまりをはっきりさせる */
+#publications .pub-list li {
+    margin-bottom: 24px;
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+#publications .pub-list li:last-child {
+    margin-bottom: 0;
+}
+
+.pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px 3px 10px;
+    border-radius: 6px;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.pub-link:hover {
+    color: #fff;
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* アイコン */
+.pub-link::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* 外部リンク印 */
+.pub-link::after {
+    content: "↗";
+    font-size: 0.95em;
+    opacity: 0.8;
+}
+
+.pub-link--paper {
+    background: var(--accent);
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M8 13h8M8 17h5'/%3E%3C/svg%3E");
+}
+
+.pub-link--blog {
+    background: var(--accent-orange);
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");
+}
+
+.pub-link--program {
+    background: #4a5560;
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+}
+
 u {
     text-decoration: none;
     border-bottom: 2px solid var(--primary);
