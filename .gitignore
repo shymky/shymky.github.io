@@ -16,3 +16,6 @@ design-refs/
 
 # Orca tool working files (drops, browser downloads)
 .orca/
+
+# Halftone image experiments (local only)
+img/halftone/
