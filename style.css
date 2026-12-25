@@ -300,7 +300,7 @@ a:hover {
 html[lang="en"] .mv-name {
     font-family: 'JF Dot jiskan24', var(--font-emphasis);
     font-weight: 400;
-    font-size: 120px;
+    font-size: 96px;
     letter-spacing: 0;
     line-height: 1;
 }
@@ -941,7 +941,7 @@ u {
     padding: 14px 0 0;
     font-family: 'JF Dot jiskan24', var(--font-heading);
     font-weight: 700; /* the font has no bold, so the browser emboldens it */
-    font-size: 48px;
+    font-size: 36px;
     letter-spacing: 0.02em;
     line-height: 1.1;
     color: var(--primary);
