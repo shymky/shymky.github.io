@@ -48,7 +48,8 @@ headings = []
 for page in ("jp/index_jp.html", "index.html"):
     src = (ROOT / page).read_text()
     headings += re.findall(r'class="(?:section-title|mv-name)">([^<]*)<', src)
-    headings += [html.unescape(h) for h in re.findall(r"<h4[^>]*>([^<]*)</h4>", src)]
+    # h4s may contain tags such as <br>: drop them and keep the text
+    headings += [html.unescape(re.sub(r"<[^>]+>", "", h)) for h in re.findall(r"<h4[^>]*>(.*?)</h4>", src, re.S)]
 # Japanese kaomoji used by the ":(" face in js/script.js (every non-ASCII character there)
 headings += [c for c in (ROOT / "js/script.js").read_text() if ord(c) > 127]
 # no space glyph: the gap in the name falls back to the body font, which looks better
