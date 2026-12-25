@@ -10,9 +10,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Montserrat:wght@700&family=Lato:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+1:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Montserrat:wght@700&family=Lato:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=20261227l">
 </head>
 
 <body>
@@ -47,51 +47,31 @@
 
         <main>
             <section class="mv reveal" id="about">
-                <div class="container">
-                    <div class="mv-content">
-                        <div class="mv-left">
-                            <div class="mv-photo-container">
-                                <div class="amoeba-bg amoeba-blue"></div>
-                                <div class="amoeba-bg amoeba-green"></div>
-                                <!-- Intersection Masking Structure -->
-                                <div class="clip-blue-wrapper">
-                                    <div class="unrotate-blue-wrapper">
-                                        <div class="clip-green-wrapper">
-                                            <div class="unrotate-green-wrapper">
-                                                <div class="mv-photo-final">
-                                                    <img src="../img/profile0.jpg" alt="Kaiya Shimura"
-                                                        class="liquid-profile active">
-                                                    <img src="../img/profile1.jpg" alt="Kaiya Shimura"
-                                                        class="liquid-profile">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mv-right">
-                            <h2 class="mv-name">志村 魁哉</h2>
-                            <div class="mv-text-area">
-                                <p class="mv-intro">
-                                    名古屋大学 工学研究科 情報・通信工学専攻 博士課程学生<br>
-                                    <a href="https://ucl.nuee.nagoya-u.ac.jp/" target="_blank">Kawaguchi Laboratory
-                                        (UCLab)</a> 所属
-                                </p>
-                                <div class="supervisor-box">
-                                    <strong>指導教員:</strong>
-                                    <a href="https://scholar.google.com/citations?user=rHbv6e8AAAAJ&hl=ja"
-                                        target="_blank">河口 信夫</a> /
-                                    <a href="http://www.takuroyonezawa.info/" target="_blank">米澤 拓郎</a>
-                                </div>
-                            </div>
-                        </div>
+                <p class="bsod-smile mv-smile" aria-hidden="true"><span class="smile-eyes">:</span><span class="smile-mouth">(</span></p>
+                <div class="mv-card">
+                    <div class="mv-text">
+                        <span class="mv-label">Profile</span>
+                        <dl class="mv-meta">
+                            <dt>Position</dt><dd>名古屋大学 工学研究科 情報・通信工学専攻 博士課程学生</dd>
+                            <dt>Lab</dt><dd><a href="https://ucl.nuee.nagoya-u.ac.jp/" target="_blank">河口研究室（UCLab）</a></dd>
+                            <dt>Supervisors</dt><dd><a href="https://scholar.google.com/citations?user=rHbv6e8AAAAJ&hl=ja" target="_blank">河口 信夫</a> / <a href="http://www.takuroyonezawa.info/" target="_blank">米澤 拓郎</a></dd>
+                            <dt>Field</dt><dd>Human-Computer Interaction（HCI）</dd>
+                        </dl>
                     </div>
-                    <p class="mv-description">
-                        こんにちは！ 志村 魁哉（Kaiya Shimura）です。名古屋大学大学院 工学研究科の博士課程に在籍しています。
-                        <br>
-                        研究分野は <strong>Human-Computer Interaction（HCI）</strong> です。
-                    </p>
+                    <figure class="mv-photo">
+                        <div class="mv-photo-final">
+                            <img src="../img/photo1.jpg" alt="Kaiya Shimura" class="liquid-profile active">
+                            <img src="../img/profile1.jpg" alt="Kaiya Shimura" class="liquid-profile">
+                        </div>
+                    </figure>
+                    <h2 class="mv-name">志村 魁哉</h2>
+                    <div class="mv-foot">
+                        <span>UCLab, Nagoya University</span>
+                        <span class="mv-foot-links">
+                            <a href="https://github.com/shymky" target="_blank">GitHub</a>
+                            <a class="js-mail" data-u="kaiya" data-d="ucl.nuee.nagoya-u.ac.jp">Contact</a>
+                        </span>
+                    </div>
                 </div>
             </section>
 
@@ -105,7 +85,7 @@
                                 <span class="news-sub">"How Can We Bring “Context” into Remote Communication?" — International Workshop on Society5.0 Platforms for Sustainable Communities in the Trans-AI Era（ブータン・パロ）</span>
                                 <span class="pub-links"><a href="https://internet-of-realities.org/bhutan2026/index.html" target="_blank" class="pub-link pub-link--program">PROGRAM</a> <a href="https://ucl.nuee.nagoya-u.ac.jp/blog/2026/2026-11-29-bhutan2026/" target="_blank" class="pub-link pub-link--blog">BLOG</a></span></div></li>
                         <li><span class="news-date">2026.10</span>
-                            <div class="news-body"><span class="news-headline">UbiComp / ISWC 2026 併設ワークショップで論文2件を発表しました！</span>
+                            <div class="news-body"><span class="news-headline">UbiComp / ISWC 2026 併設ワークショップで発表しました！</span>
                                 <span class="news-sub">"Rethinking Remote Communication Through Context-Alignment"（筆頭）、"Toward Understanding Subjective Spatial Interpretation: An Analysis of Action Deviation from Place Affordances"（共著）— IWRM 2026</span>
                                 <span class="pub-links"><a href="https://doi.org/10.1145/3798063.3839187" target="_blank" class="pub-link pub-link--paper">PAPER</a> <a href="https://ucl.nuee.nagoya-u.ac.jp/blog/2026/2026-10-11-UbiComp2026/" target="_blank" class="pub-link pub-link--blog">BLOG</a></span></div></li>
                         <li><span class="news-date">2026.07</span>
@@ -175,11 +155,11 @@
                         <div class="bio-card">
                             <h4>支援・プログラム</h4>
                             <ul class="history-list">
-                                <li><span>2025.04 - 2026.04</span> JST AIPチャレンジプログラム <a
+                                <li><span>2025.04 - 2026.04</span> JST AIPチャレンジプログラム <a class="link-chip"
                                         href="https://www.jst.go.jp/kisoken/aip/program/wakate/challenge/list2025.html#:~:text=%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%E3%81%AE%E6%89%8B%E6%B3%95-,%E5%BF%97%E6%9D%91%20%E9%AD%81%E5%93%89,-%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%A4%A7%E5%AD%A6"
                                         target="_blank">[link]</a></li>
                                 <li><span>2023.06 - Present</span> 名古屋大学
-                                    卓越大学院プログラム 超学際協働による移動イノベーション（TMI）に基づくライフスタイル革命（TMI WISE Program） <a
+                                    卓越大学院プログラム 超学際協働による移動イノベーション（TMI）に基づくライフスタイル革命（TMI WISE Program） <a class="link-chip"
                                         href="https://www.tmi.mirai.nagoya-u.ac.jp/" target="_blank">[link]</a></li>
                             </ul>
                         </div>
@@ -282,7 +262,7 @@
                     <ul class="pub-list">
                         <li><strong>Outstanding Performance Award of Qualifying Examination 1</strong>（QE1 優秀賞）, TMI
                             WISE
-                            Program, 2025年3月 <a
+                            Program, 2025年3月 <a class="link-chip"
                                 href="https://www.tmi.mirai.nagoya-u.ac.jp/contents/post-3928/#:~:text=QE1%E3%80%80%E5%84%AA%E7%A7%80%E8%B3%9E%E3%80%80%E3%80%80%E5%BF%97%E6%9D%91%E3%80%80%E9%AD%81%E5%93%89%E3%81%95%E3%82%93%E3%80%80%E3%80%80%E3%80%80%EF%BC%88%E5%B7%A5%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%A7%91%EF%BC%89"
                                 target="_blank">[link]</a></li>
                         <li><strong>Best Demo Award (Co-author)</strong>（共同著者）, UbiComp/ISWC 2024 (Posters & Demos),
@@ -295,15 +275,15 @@
                 <div class="container">
                     <h3 class="section-title">活動</h3>
                     <ul class="pub-list">
-                        <li>出展, SmartCityExpo25（Spain）, 2025 <a href="https://www.smartcityexpo.com/"
+                        <li>出展, SmartCityExpo25（Spain）, 2025 <a class="link-chip" href="https://www.smartcityexpo.com/"
                                 target="_blank">[link]</a></li>
-                        <li>システム開発・発表, CREST IoR "Reality of Kenya"（東山動植物園） <a
+                        <li>システム開発・発表, CREST IoR "Reality of Kenya"（東山動植物園） <a class="link-chip"
                                 href="https://www.higashiyama.city.nagoya.jp/news/2025/01/post-1215.html"
                                 target="_blank">[link]</a></li>
                         <li>出展・システム開発, Interop Tokyo 2024 / 2023</li>
-                        <li>メンバー, CREST IoR Yonezawa Group <a href="https://internet-of-realities.org/member/"
+                        <li>メンバー, CREST IoR Yonezawa Group <a class="link-chip" href="https://internet-of-realities.org/member/"
                                 target="_blank">[link]</a></li>
-                        <li>名古屋大学 TMI WISE Program（第4期）採択 <a href="https://www.tmi.mirai.nagoya-u.ac.jp/"
+                        <li>名古屋大学 TMI WISE Program（第4期）採択 <a class="link-chip" href="https://www.tmi.mirai.nagoya-u.ac.jp/"
                                 target="_blank">[link]</a></li>
                     </ul>
                 </div>
@@ -318,26 +298,29 @@
         </main>
 
         <footer class="footer">
-            <div class="container">
-                <p>© 2025 Kaiya Shimura</p>
-                <a href="https://github.com/shymky" target="_blank" aria-label="GitHub" class="footer-social">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                        aria-hidden="true">
-                        <path
-                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                    </svg>
-                </a>
-                <a href="mailto:shimura.kaiya.g9@s.mail.nagoya-u.ac.jp" aria-label="Email" class="footer-social">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                        aria-hidden="true">
-                        <path
-                            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                    </svg>
-                </a>
+            <div class="footer-sheet">
+                <div class="footer-block">
+                    <p class="bsod-smile footer-smile" aria-hidden="true"><span class="smile-eyes">:</span><span class="smile-mouth">(</span></p>
+                    <dl class="footer-list">
+                        <dt>Email</dt><dd><a class="js-mail" data-u="kaiya" data-d="ucl.nuee.nagoya-u.ac.jp" data-show>kaiya [at] ucl.nuee.nagoya-u.ac.jp</a></dd>
+                        <dt>GitHub</dt><dd><a href="https://github.com/shymky" target="_blank">github.com/shymky</a></dd>
+                        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kaiya-shimura-45089538a/" target="_blank">linkedin.com/in/kaiya-shimura-45089538a</a></dd>
+                        <dt>Lab</dt><dd><a href="https://ucl.nuee.nagoya-u.ac.jp/" target="_blank">河口研究室（UCLab）</a></dd>
+                        <dt>©</dt><dd><span>2025 Kaiya Shimura</span></dd>
+                    </dl>
+                    <div class="footer-end">
+                        <img class="footer-qr" src="../img/qr.png" alt="このサイトへのQRコード（shymky.github.io）" width="120" height="120">
+                        <p class="footer-end-text">You've reached the end of the page.<br>Scan the code to jump to this exact same page.</p>
+                    </div>
+                </div>
+                <div class="footer-bar">
+                    <span>Kaiya Shimura</span>
+                    <span>Nagoya University, Japan</span>
+                </div>
             </div>
         </footer>
     </div>
-    <script src="../js/script.js"></script>
+    <script src="../js/script.js?v=20261227l"></script>
 </body>
 
 </html>
