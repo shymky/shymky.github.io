@@ -297,18 +297,20 @@ a:hover {
 }
 
 
+/* both names on one line at the same size, so the white card is the same height in EN and JA */
 html[lang="en"] .mv-name {
     font-family: 'JF Dot jiskan24', var(--font-emphasis);
     font-weight: 400;
-    font-size: 96px;
+    font-size: clamp(2.5rem, 6vw, 96px);
     letter-spacing: 0;
     line-height: 1;
+    white-space: nowrap;
 }
 
 html[lang="ja"] .mv-name {
     font-family: 'JF Dot jiskan24', var(--font-ja-heading);
     font-weight: 400;
-    font-size: clamp(3rem, 8.2vw, 8.5rem);
+    font-size: clamp(2.5rem, 6vw, 96px);
     letter-spacing: 0.04em;
     line-height: 1;
     white-space: nowrap;
@@ -407,8 +409,9 @@ html[lang="ja"] .mv-name {
         font-size: clamp(3rem, 16vw, 5rem);
     }
 
-    html[lang="ja"] .mv-name {
-        font-size: 14vw;
+    html[lang="ja"] .mv-name,
+    html[lang="en"] .mv-name {
+        font-size: 10vw;
     }
 
     .mv-meta {
