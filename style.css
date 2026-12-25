@@ -684,6 +684,19 @@ html[lang="ja"] .pub-subheading {
     /* Prevent shrinking */
 }
 
+/* phones: put the period above the text (like the news list) so the text gets the full width */
+@media (max-width: 600px) {
+    .history-list li {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 14px;
+    }
+
+    .history-list li span {
+        width: auto;
+    }
+}
+
 /* Publications */
 .pub-subheading {
     color: var(--accent);
