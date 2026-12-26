@@ -832,8 +832,8 @@ a.link-chip:hover {
     background: var(--blue);
     color: var(--cream);
     padding: 56px 32px 64px;
-    /* line the contents up with the start of the body text (.container: 1200px wide, 40px padding) */
-    padding-left: calc(max(0px, (100vw - 1200px) / 2) + var(--pad) - var(--edge));
+    /* line the contents up with the start of the body text; the sheet itself is centred at max 1360px */
+    padding-left: calc(max(0px, (100vw - 1200px) / 2) + var(--pad) - max(var(--edge), (100vw - 1360px) / 2));
     display: flex;
     flex-direction: column;
     align-items: flex-start;
