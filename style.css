@@ -43,6 +43,12 @@
     --bg: var(--cream);
     --text-muted: #4a5270;
 
+    /* side inset of the blue panels (highlighted section, footer) */
+    --edge: 4vw;
+    /* side padding of .container (1200px wide): 40px, or more on mid-width screens,
+       so the text always starts at least 24px inside the blue panels */
+    --pad: max(40px, calc(var(--edge) + 24px - max(0px, (100vw - 1200px) / 2)));
+
     --font-emphasis: 'Bricolage Grotesque', sans-serif;
     --font-heading: 'Montserrat', sans-serif;
     --font-body: 'Lato', sans-serif;
@@ -73,7 +79,7 @@ html[lang="ja"] body {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 0 var(--pad);
     box-sizing: border-box;
 }
 
@@ -463,7 +469,7 @@ html[lang="ja"] .mv-name {
 .section-title::before {
     content: ":)";
     position: absolute;
-    left: 40px; /* .container's side padding */
+    left: var(--pad); /* .container's side padding */
     top: 10px;  /* the title's top padding */
     font-family: 'JF Dot jiskan24', monospace;
     font-weight: 400;
@@ -492,7 +498,7 @@ html[lang="ja"] .mv-name {
 .section::before {
     content: "";
     position: absolute;
-    inset: 0 4vw;
+    inset: 0 var(--edge);
     background: var(--blue);
     opacity: 0;
     z-index: -1;
@@ -680,11 +686,10 @@ img[src*="context-bearing-communication"] {
 .history-list li {
     font-size: 0.95em;
     margin-bottom: 10px;
-    display: flex;
-    /* the dot font's baseline metrics differ from the body font,
-       so align the tops and give the date the same line height as the text */
-    align-items: flex-start;
-    gap: 20px; /* between date and text */
+    /* date in a fixed column on the left; the rest flows as one text block
+       (not flex: that would split the text, nowrap spans and [link] into separate columns) */
+    position: relative;
+    padding-left: 220px; /* date width + 20px gap */
 }
 
 .history-list li > span:first-child {
@@ -693,8 +698,12 @@ img[src*="context-bearing-communication"] {
     font-weight: 400;
     line-height: calc(0.95 * 1.125rem * 1.6);
     color: var(--text-muted);
+    /* the dot font's baseline metrics differ from the body font,
+       so the date gets the same line height as the text and sits at the top */
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 200px; /* wide enough that the dates never wrap */
-    flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -811,7 +820,7 @@ a.link-chip:hover {
 
 .footer {
     background: var(--bg);
-    padding: 40px 4vw 4vw;
+    padding: 40px var(--edge) 4vw;
 }
 
 .footer-sheet {
@@ -823,9 +832,8 @@ a.link-chip:hover {
     background: var(--blue);
     color: var(--cream);
     padding: 56px 32px 64px;
-    /* line the contents up with the start of the body text (.container: 1200px wide, 40px padding);
-       a padding % is measured against the sheet, which is as wide as this block */
-    padding-left: max(20px, calc((100% - min(100vw, 1200px)) / 2 + 40px));
+    /* line the contents up with the start of the body text (.container: 1200px wide, 40px padding) */
+    padding-left: calc(max(0px, (100vw - 1200px) / 2) + var(--pad) - var(--edge));
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1057,12 +1065,13 @@ a.link-chip:hover {
 
     /* put the period above the text (like the news list) so the text gets the full width */
     .history-list li {
-        flex-direction: column;
-        gap: 0;
+        padding-left: 0;
         margin-bottom: 14px;
     }
 
     .history-list li > span:first-child {
+        position: static;
+        display: block;
         width: auto;
     }
 
