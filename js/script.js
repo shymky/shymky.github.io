@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 2. Mobile Menu Toggle
+    // Phone menu toggle
     const menuToggle = document.getElementById('menu-toggle');
     const gnav = document.getElementById('gnav');
 
@@ -10,60 +10,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Smooth Scroll & Jump Highlight
-    const navLinks = document.querySelectorAll('.nav-link');
+    // Header menu: smooth scroll, and briefly "blue-screen" the chosen section
+    const HIGHLIGHT_MS = 1800;
     const headerHeight = document.querySelector('.header').offsetHeight;
+    let highlightTimer;
 
-    navLinks.forEach(link => {
+    document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             if (gnav) gnav.classList.remove('active');
-            const menuToggle = document.getElementById('menu-toggle');
             if (menuToggle) menuToggle.classList.remove('active');
 
-            const targetId = link.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
+            const targetSection = document.querySelector(link.getAttribute('href'));
+            if (!targetSection) return;
 
-            if (targetSection) {
-                // Paint the chosen section blue (only one at a time)
-                document.querySelectorAll('.section.is-current').forEach(s => s.classList.remove('is-current'));
-                clearTimeout(window.__currentSectionTimer);
-                if (targetSection.classList.contains('section')) {
-                    targetSection.classList.add('is-current');
-                    // the footer face smiles along while the section is blue
-                    document.dispatchEvent(new CustomEvent('section-highlight', { detail: { duration: 1800 } }));
-                    // Go back to normal after a while
-                    window.__currentSectionTimer = setTimeout(() => {
-                        targetSection.classList.remove('is-current');
-                    }, 1800);
-                }
-
-                document.querySelectorAll('.section-title').forEach(title => {
-                    title.classList.remove('jump-highlight');
-                });
-                window.scrollTo({
-                    top: targetSection.offsetTop - headerHeight + 10,
-                    behavior: 'smooth'
-                });
-
-                // Trigger visual feedback (Orange border)
-                const targetTitle = targetSection.querySelector('.section-title');
-                if (targetTitle) {
-                    targetTitle.classList.add('jump-highlight');
-                    setTimeout(() => {
-                        targetTitle.classList.remove('jump-highlight');
-                    }, 1500);
-                }
+            // only one blue section at a time
+            document.querySelectorAll('.section.is-current').forEach(s => s.classList.remove('is-current'));
+            clearTimeout(highlightTimer);
+            if (targetSection.classList.contains('section')) {
+                targetSection.classList.add('is-current');
+                // the footer face smiles along while the section is blue
+                document.dispatchEvent(new CustomEvent('section-highlight', { detail: { duration: HIGHLIGHT_MS } }));
+                highlightTimer = setTimeout(() => targetSection.classList.remove('is-current'), HIGHLIGHT_MS);
             }
+
+            window.scrollTo({
+                top: targetSection.offsetTop - headerHeight + 10,
+                behavior: 'smooth'
+            });
         });
     });
 
-    // 4. Profile Image Toggle
+    // Profile photo. Secret: the 5th hover (mouse) or 5th tap (touch) swaps in the glasses photo; the next one goes back
     const profileImages = document.querySelectorAll('.liquid-profile');
     const photoWrapper = document.querySelector('.mv-photo-final');
 
     if (photoWrapper && profileImages.length > 0) {
-        // Secret: the 5th hover (mouse) or 5th tap (touch) swaps in the glasses photo; the next one goes back
         let current = 0;
         let count = 0;
         const step = () => {
@@ -83,28 +65,30 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.pointerType !== 'mouse') step();
         });
 
-        // Disable right-click context menu
-        photoWrapper.addEventListener('contextmenu', (e) => {
-            e.preventDefault();
-            return false;
-        });
+        // no right-click menu (keeps "Save image" out of reach)
+        photoWrapper.addEventListener('contextmenu', (e) => e.preventDefault());
     }
 
-    // 5. ":(" blinks now and then; a click turns it into a random happy face
+    // ":(" faces: blink now and then, pull a funny face by themselves now and then,
+    // and a click turns them into a random happy face
     const happyFaces = ['XD', ':D', ':p', ':P', ';)', '=D', 'B)', ':3', '^_^', '8)', ':)',
         // Japanese kaomoji (faces only, no words)
         '(ﾟ∀ﾟ)', '(・ω・)', '(￣▽￣)', '(*´ω｀*)', '(´-ω-)', '(・_・)', '(´・ω・)', '(ﾟдﾟ)'];
+    // These never come up on click (no overlap with happyFaces).
+    const funnyFaces = [':O', 'o_O', ';P', ':S', 'D:', '>:)', 'x_x', ':|', '=O', ':-/',
+        // old-school Japanese internet (2channel) faces
+        '(´∀｀)ﾓﾅｰ', 'm9(^Д^)', 'щ(ﾟДﾟщ)', '(　ﾟ∀ﾟ)o彡ﾟ', 'ﾍ(ﾟ∀ﾟﾍ)ｱﾋｬ', '(*´Д｀)ﾊｧﾊｧ'];
     const sadFace = '<span class="smile-eyes">:</span><span class="smile-mouth">(</span>';
+    const pick = (faces) => faces[Math.floor(Math.random() * faces.length)];
+    const between = (min, max) => min + Math.random() * (max - min);
 
     document.querySelectorAll('.bsod-smile').forEach(smile => {
         let backTimer;
+        const isSad = () => smile.querySelector('.smile-eyes') !== null;
 
-        smile.addEventListener('click', () => {
-            let next;
-            do {
-                next = happyFaces[Math.floor(Math.random() * happyFaces.length)];
-            } while (next === smile.textContent);
-            smile.textContent = next;
+        // show `face` with a hop, then go back to ":(" after `duration` ms
+        const smileFor = (face, duration) => {
+            smile.textContent = face;
             smile.classList.remove('is-happy', 'is-blinking');
             void smile.offsetWidth; // restart the hop animation
             smile.classList.add('is-happy');
@@ -113,26 +97,21 @@ document.addEventListener('DOMContentLoaded', () => {
             backTimer = setTimeout(() => {
                 smile.innerHTML = sadFace;
                 smile.classList.remove('is-happy');
-            }, 3000);
+            }, duration);
+        };
+
+        smile.addEventListener('click', () => {
+            let next;
+            do {
+                next = pick(happyFaces);
+            } while (next === smile.textContent);
+            smileFor(next, 3000);
         });
 
         // the footer face smiles while a section is "blue-screened" from the header menu
         if (smile.classList.contains('footer-smile')) {
-            document.addEventListener('section-highlight', (e) => {
-                smile.textContent = ':)';
-                smile.classList.remove('is-happy', 'is-blinking');
-                void smile.offsetWidth;
-                smile.classList.add('is-happy');
-                clearTimeout(backTimer);
-                backTimer = setTimeout(() => {
-                    smile.innerHTML = sadFace;
-                    smile.classList.remove('is-happy');
-                }, e.detail.duration);
-            });
+            document.addEventListener('section-highlight', (e) => smileFor(':)', e.detail.duration));
         }
-
-        const isSad = () => smile.querySelector('.smile-eyes') !== null;
-        const between = (min, max) => min + Math.random() * (max - min);
 
         // blink about twice every 30 seconds (not right after the page opens)
         const scheduleBlink = () => {
@@ -146,15 +125,11 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         scheduleBlink();
 
-        // now and then, pull a funny face by itself.
-        // These never come up on click (no overlap with happyFaces).
-        const funnyFaces = [':O', 'o_O', ';P', ':S', 'D:', '>:)', 'x_x', ':|', '=O', ':-/',
-            // old-school Japanese internet (2channel) faces
-            '(´∀｀)ﾓﾅｰ', 'm9(^Д^)', 'щ(ﾟДﾟщ)', '(　ﾟ∀ﾟ)o彡ﾟ', 'ﾍ(ﾟ∀ﾟﾍ)ｱﾋｬ', '(*´Д｀)ﾊｧﾊｧ'];
+        // now and then, pull a funny face for 2 seconds (no hop)
         const scheduleFunnyFace = () => {
             setTimeout(() => {
                 if (isSad()) {
-                    smile.textContent = funnyFaces[Math.floor(Math.random() * funnyFaces.length)];
+                    smile.textContent = pick(funnyFaces);
                     clearTimeout(backTimer);
                     backTimer = setTimeout(() => { smile.innerHTML = sadFace; }, 2000);
                 }

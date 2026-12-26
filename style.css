@@ -1,3 +1,7 @@
+/* ==========================================================================
+   Fonts
+   ========================================================================== */
+
 /* JF Dot jiskan24, subset to the Japanese name and section headings only.
    Full-width glyphs (jiskan24) are public domain; half-width glyphs are
    "12x24" © 1989 Sony Corp. (license kept in the font's name table).
@@ -23,7 +27,10 @@
     font-display: swap;
 }
 
-/* Variables & Fonts */
+/* ==========================================================================
+   Variables
+   ========================================================================== */
+
 :root {
     /* Palette: electric blue / navy / vermilion / white */
     --blue: #2210f0;
@@ -33,47 +40,34 @@
 
     --primary: var(--navy);
     --accent: var(--blue);
-    --accent-orange: var(--vermilion);
     --bg: var(--cream);
-    --bg-soft: #f3f3f3;
     --text-muted: #4a5270;
+
     --font-emphasis: 'Bricolage Grotesque', sans-serif;
     --font-heading: 'Montserrat', sans-serif;
     --font-body: 'Lato', sans-serif;
-
-    /* Japanese Fonts */
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     --font-ja-body: 'Gen Interface JP Display', 'M PLUS 1', sans-serif;
     --font-ja-heading: 'Zen Maru Gothic', sans-serif;
 }
 
-/* Japanese Font Overrides */
-html[lang="ja"] body {
-    font-family: var(--font-ja-body);
-}
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
-html[lang="ja"] h2,
-html[lang="ja"] h3,
-html[lang="ja"] h4,
-html[lang="ja"] .section-title,
-html[lang="ja"] .mv-name {
-    font-family: var(--font-ja-heading);
-    letter-spacing: 0.05em;
-    /* Zen Maru Gothic looks better with slight spacing */
-}
-
-
-
-/* Base Styles */
 body {
     font-family: var(--font-body);
-    font-size: 1.125rem;
-    /* ~18px base */
+    font-size: 1.125rem; /* ~18px base */
     color: var(--primary);
     background: var(--bg);
     margin: 0;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+}
+
+html[lang="ja"] body {
+    font-family: var(--font-ja-body);
 }
 
 .container {
@@ -93,7 +87,26 @@ a:hover {
     opacity: 0.7;
 }
 
-/* Header Layout */
+u {
+    text-decoration: none;
+    border-bottom: 2px solid var(--primary);
+    font-weight: 700;
+}
+
+/* keep a word or name on one line */
+.nw {
+    white-space: nowrap;
+}
+
+/* line breaks that only apply on phones (see the 600px media query) */
+.sp-br {
+    display: none;
+}
+
+/* ==========================================================================
+   Header & navigation
+   ========================================================================== */
+
 .header {
     position: sticky;
     top: 0;
@@ -113,27 +126,6 @@ a:hover {
     display: flex;
     align-items: baseline;
     gap: 20px;
-}
-
-.header-logo a {
-    font-family: var(--font-emphasis);
-    font-size: 1.5rem;
-    color: var(--primary);
-}
-
-.lang-switch {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #ccc;
-}
-
-.lang-switch a {
-    color: #aaa;
-}
-
-.lang-switch a.active {
-    color: var(--primary);
 }
 
 .header-logo a {
@@ -189,10 +181,30 @@ a:hover {
     width: 100%;
 }
 
-/* --- About Section: blue band + white card (editorial poster) --- */
-:root {
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+/* hamburger button; shown only below 1100px */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 0;
 }
+
+.menu-toggle span {
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary);
+    transition: 0.3s;
+}
+
+/* ==========================================================================
+   About: blue band + white card (editorial poster)
+   ========================================================================== */
 
 .mv {
     background: var(--blue);
@@ -229,16 +241,6 @@ a:hover {
     grid-column: 1;
     grid-row: 1;
     max-width: 620px;
-}
-
-.mv-lead {
-    font-size: 1rem;
-    line-height: 1.75;
-    margin: 0 0 28px;
-}
-
-.mv-lead strong {
-    color: var(--blue);
 }
 
 .mv-label {
@@ -283,37 +285,24 @@ a:hover {
     margin: 0;
 }
 
+/* both names on one line at the same size, so the white card is the same height in EN and JA */
 .mv-name {
     grid-column: 1;
     grid-row: 2;
     align-self: end;
     margin: 40px 0 0 -4px;
-    font-family: var(--font-emphasis);
-    font-weight: 800;
-    font-size: clamp(3.5rem, 9vw, 9.5rem);
-    line-height: 0.88;
-    letter-spacing: -0.045em;
-    color: var(--blue);
-}
-
-
-/* both names on one line at the same size, so the white card is the same height in EN and JA */
-html[lang="en"] .mv-name {
     font-family: 'JF Dot jiskan24', var(--font-emphasis);
     font-weight: 400;
     font-size: clamp(2.5rem, 6vw, 96px);
-    letter-spacing: 0;
     line-height: 1;
+    letter-spacing: 0;
     white-space: nowrap;
+    color: var(--blue);
 }
 
 html[lang="ja"] .mv-name {
     font-family: 'JF Dot jiskan24', var(--font-ja-heading);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 6vw, 96px);
     letter-spacing: 0.04em;
-    line-height: 1;
-    white-space: nowrap;
 }
 
 .mv-foot {
@@ -340,7 +329,7 @@ html[lang="ja"] .mv-name {
     content: " ↗";
 }
 
-/* Profile photo: plain square, click to toggle */
+/* Profile photo: grayscale square. The swap is a secret (see script.js), so no pointer cursor. */
 .mv-photo-final {
     position: relative;
     width: 100%;
@@ -350,184 +339,99 @@ html[lang="ja"] .mv-name {
 }
 
 .liquid-profile {
-    filter: grayscale(1) contrast(1.35) brightness(1.05);
-    transition: filter 0.4s ease;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     opacity: 0;
-
-    /* Prevent direct interaction (download/drag) */
+    filter: grayscale(1) contrast(1.35) brightness(1.05);
+    transition: filter 0.4s ease;
+    /* no direct interaction (download/drag) */
     pointer-events: none;
     -webkit-user-select: none;
     user-select: none;
     -webkit-user-drag: none;
 }
 
+/* only the incoming photo fades in */
 .liquid-profile.active {
     opacity: 1;
     animation: photo-fade-in 0.4s ease;
 }
 
-/* Colour on hover */
+@keyframes photo-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* colour on hover */
 @media (hover: hover) {
     .mv-photo-final:hover .liquid-profile {
         filter: none;
     }
 }
 
-/* keep a word or name on one line */
-.nw {
+/* ==========================================================================
+   ":(" faces: a nod to the Windows blue screen. Blinks now and then;
+   a click turns it into a random happy face for a moment (secret, so no pointer cursor)
+   ========================================================================== */
+
+.bsod-smile {
+    margin: 0;
+    font-family: 'JF Dot jiskan24', monospace;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    color: #fff;
     white-space: nowrap;
-}
-
-/* line breaks that only apply on phones */
-.sp-br {
-    display: none;
-}
-
-@media (max-width: 600px) {
-    .sp-br {
-        display: inline;
-    }
-}
-
-/* Only the incoming photo fades in */
-@keyframes photo-fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@media (max-width: 960px) {
-    .mv {
-        padding: 24px 14px 40px;
-    }
-
-    .mv-card {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        min-height: 0;
-        padding: 14px 14px 16px;
-    }
-
-    .mv-photo {
-        order: -2;
-        align-self: stretch;
-    }
-
-    .mv-name {
-        order: -1;
-        align-self: flex-start;
-        margin: 8px 0 0;
-        font-size: clamp(3rem, 16vw, 5rem);
-    }
-
-    html[lang="ja"] .mv-name,
-    html[lang="en"] .mv-name {
-        font-size: 10vw;
-    }
-
-    /* label column as wide as its longest label ("Supervisors"), so labels and values don't overlap */
-    .mv-meta {
-        grid-template-columns: max-content 1fr;
-        column-gap: 14px;
-    }
-
-    .mv-foot {
-        flex-wrap: wrap;
-        gap: 8px 16px;
-    }
-}
-
-/* --- Research Section --- */
-.research-concept-title {
-    color: var(--accent);
-    margin-bottom: 25px;
-}
-
-.research-image-main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-
-/* the concept figure is a transparent PNG: give it a white background
-   so it stays readable when the section turns blue */
-img[src*="context-bearing-communication"] {
-    background: #fff;
-}
-
-.concept-img-flat {
-    width: 100%;
-    /* Default for mobile (stacking) */
-    max-width: 900px;
-    border-radius: 8px;
-    display: block;
-    margin: 0 auto;
-    /* Download Protection */
-    pointer-events: none;
+    cursor: default;
     -webkit-user-select: none;
     user-select: none;
-    -webkit-user-drag: none;
 }
 
-/* Side-by-side on larger screens */
-@media (min-width: 768px) {
-    .concept-img-flat {
-        width: calc(50% - 10px);
-        /* Share width minus gap */
-        margin: 0;
-        /* Reset auto margin */
-    }
+.bsod-smile.is-blinking .smile-eyes {
+    visibility: hidden;
 }
 
-.philosophy-text-full p {
-    font-size: 1em;
-    /* 可読性のため微増 */
-    margin-bottom: 20px;
-    text-align: justify;
+.bsod-smile.is-happy {
+    animation: smile-hop 0.35s ease;
 }
 
-/* --- Section Global --- */
+@keyframes smile-hop {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.mv-smile {
+    max-width: 1240px;
+    margin: -16px auto 16px;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
 .section {
+    position: relative;
+    isolation: isolate;
     padding: 80px 0;
-    /* border-top を削除 */
 }
 
+.section > .container {
+    position: relative;
+}
+
+/* Section headings: centred, white on a blue block, in JF Dot jiskan24 (both languages).
+   Size is a multiple of the 24px dot grid so the dots stay crisp. */
 .section-title {
-    font-family: var(--font-heading);
-    font-size: 1.5em;
-    /* 目立たせるため大きく調整 */
-    margin-bottom: 35px;
-    letter-spacing: 0.12em;
-    display: inline-block;
-    border-bottom: 3px solid var(--accent);
-    padding-bottom: 5px;
-    transition: border-color 0.6s ease;
-}
-
-/* Section headings: centred, white on a blue block */
-.section-title,
-html[lang="ja"] .section-title {
     display: block;
     width: fit-content;
     margin: 0 auto 48px;
     padding: 10px 18px 8px;
     background: var(--blue);
     color: #fff;
-    border-bottom: 0;
-}
-
-/* Section headings in JF Dot jiskan24 (both languages).
-   Size is a multiple of the 24px dot grid so the dots stay crisp. */
-.section-title,
-html[lang="ja"] .section-title {
     font-family: 'JF Dot jiskan24', var(--font-heading);
     font-weight: 400;
     font-size: 48px;
@@ -535,19 +439,8 @@ html[lang="ja"] .section-title {
     letter-spacing: 0.06em;
 }
 
-@media (max-width: 600px) {
-    .section-title,
-    html[lang="ja"] .section-title {
-        font-size: 36px;
-    }
-}
-
-/* ":)" to the left of the title, only while the section is "blue-screened" */
-.section > .container {
-    position: relative;
-}
-
-/* sits at the left edge of the text column, level with the title */
+/* ":)" to the left of the title, only while the section is "blue-screened".
+   It sits at the left edge of the text column, level with the title. */
 .section-title::before {
     content: ":)";
     position: absolute;
@@ -563,17 +456,10 @@ html[lang="ja"] .section-title {
     pointer-events: none;
 }
 
-.section.is-current .section-title::before {
-    opacity: 1;
-}
-
 /* Sub-section headings in JF Dot jiskan24 (24px = native dot size) */
 .research-concept-title,
 .bio-card h4,
-.pub-subheading,
-html[lang="ja"] .research-concept-title,
-html[lang="ja"] .bio-card h4,
-html[lang="ja"] .pub-subheading {
+.pub-subheading {
     font-family: 'JF Dot jiskan24', var(--font-heading);
     font-weight: 400;
     font-size: 24px;
@@ -581,11 +467,7 @@ html[lang="ja"] .pub-subheading {
     letter-spacing: 0.02em;
 }
 
-/* Section chosen from the header menu turns blue */
-.section {
-    position: relative;
-    isolation: isolate;
-}
+/* --- Section chosen from the header menu turns blue (.is-current, set by script.js) --- */
 
 /* blue panel inset from the page edges, same margins as the profile and footer */
 .section::before {
@@ -598,16 +480,17 @@ html[lang="ja"] .pub-subheading {
     transition: opacity 0.4s ease;
 }
 
-.section.is-current::before {
-    opacity: 1;
+.section :is(h3, h4, p, li, span, strong, dt, dd, a, .section-title, u) {
+    transition: color 0.4s ease, border-color 0.4s ease;
 }
 
 .section.is-current {
     color: #fff;
 }
 
-.section :is(h3, h4, p, li, span, strong, dt, dd, a, .section-title, u) {
-    transition: color 0.4s ease, border-color 0.4s ease;
+.section.is-current::before,
+.section.is-current .section-title::before {
+    opacity: 1;
 }
 
 .section.is-current :is(h3, h4, p, li, span, strong, dt, dd, a:not(.pub-link):not(.link-chip), .section-title, .news-date, .news-headline, .news-sub, .pub-title, u) {
@@ -624,7 +507,7 @@ html[lang="ja"] .pub-subheading {
     color: var(--blue);
 }
 
-.section.is-current :is(.news-list li) {
+.section.is-current .news-list li {
     border-color: rgba(255, 255, 255, 0.35);
 }
 
@@ -638,15 +521,132 @@ html[lang="ja"] .pub-subheading {
     color: var(--blue);
 }
 
+/* (doubled class on purpose: must outrank the rule above) */
 .section.is-current .pub-link--paper.pub-link--paper:not(:hover) {
     background: transparent;
     color: #fff;
     box-shadow: inset 0 0 0 1.5px #fff;
 }
 
+/* ==========================================================================
+   Lists (shared)
+   ========================================================================== */
 
+.news-list,
+.list-dots,
+.history-list,
+.pub-list {
+    list-style: none;
+    padding: 0;
+}
 
-/* Biography */
+/* bullet lists */
+.list-dots li,
+.pub-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.list-dots li::before,
+.pub-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   News
+   ========================================================================== */
+
+.news-list {
+    margin: 0;
+}
+
+.news-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(15, 24, 56, 0.15);
+    font-size: 0.95em;
+    line-height: 1.7;
+}
+
+.news-list li:first-child {
+    border-top: 1px solid rgba(15, 24, 56, 0.15);
+}
+
+.news-date {
+    flex-shrink: 0;
+    width: 120px;
+    font-family: 'JF Dot jiskan24', var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.news-body {
+    flex: 1;
+}
+
+.news-headline {
+    display: block;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.news-sub {
+    display: block;
+    font-size: 0.88em;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Research
+   ========================================================================== */
+
+.research-concept-title {
+    color: var(--accent);
+    margin-bottom: 25px;
+}
+
+.research-image-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+/* stacked on narrow screens, side by side from 768px */
+.concept-img-flat {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    /* download protection */
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* the concept figure is a transparent PNG: give it a white background
+   so it stays readable when the section turns blue */
+img[src*="context-bearing-communication"] {
+    background: #fff;
+}
+
+/* ==========================================================================
+   Biography
+   ========================================================================== */
+
 .bio-stack {
     display: flex;
     flex-direction: column;
@@ -658,30 +658,6 @@ html[lang="ja"] .pub-subheading {
     margin-bottom: 15px;
 }
 
-.list-dots {
-    list-style: none;
-    padding: 0;
-}
-
-.list-dots li {
-    position: relative;
-    padding-left: 20px;
-    margin-bottom: 10px;
-    font-size: 0.95em;
-}
-
-.list-dots li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-}
-
-.history-list {
-    list-style: none;
-    padding: 0;
-}
-
 .history-list li {
     font-size: 0.95em;
     margin-bottom: 10px;
@@ -689,8 +665,7 @@ html[lang="ja"] .pub-subheading {
     /* the dot font's baseline metrics differ from the body font,
        so align the tops and give the date the same line height as the text */
     align-items: flex-start;
-    gap: 20px;
-    /* Space between date and Text */
+    gap: 20px; /* between date and text */
 }
 
 .history-list li > span:first-child {
@@ -699,26 +674,14 @@ html[lang="ja"] .pub-subheading {
     font-weight: 400;
     line-height: calc(0.95 * 1.125rem * 1.6);
     color: var(--text-muted);
-    width: 200px;
-    /* Increased width to prevent wrapping */
+    width: 200px; /* wide enough that the dates never wrap */
     flex-shrink: 0;
-    /* Prevent shrinking */
 }
 
-/* phones: put the period above the text (like the news list) so the text gets the full width */
-@media (max-width: 600px) {
-    .history-list li {
-        flex-direction: column;
-        gap: 0;
-        margin-bottom: 14px;
-    }
+/* ==========================================================================
+   Publications
+   ========================================================================== */
 
-    .history-list li > span:first-child {
-        width: auto;
-    }
-}
-
-/* Publications */
 .pub-subheading {
     color: var(--accent);
     text-transform: uppercase;
@@ -730,40 +693,7 @@ html[lang="ja"] .pub-subheading {
     margin-top: 72px;
 }
 
-.pub-list {
-    list-style: none;
-    padding: 0;
-}
-
-.pub-list li {
-    font-size: 0.95em;
-    margin-bottom: 10px;
-    padding-left: 20px;
-    position: relative;
-}
-
-.pub-list li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-}
-
-/* 論文タイトルを強調 */
-.pub-title {
-    font-weight: 700;
-    color: var(--primary);
-}
-
-/* Paper / Blog / Program のリンクバッジ */
-.pub-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-}
-
-/* 業績リスト: 1件ごとのまとまりをはっきりさせる */
+/* one entry per block, clearly separated */
 #publications .pub-list li {
     margin-bottom: 24px;
     padding-left: 22px;
@@ -774,23 +704,40 @@ html[lang="ja"] .pub-subheading {
     margin-bottom: 0;
 }
 
-/* PAPER / BLOG / PROGRAM: same look as the [link] chips */
+.pub-title {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* row of PAPER / BLOG / PROGRAM badges */
+.pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* PAPER / BLOG / PROGRAM: same look as the [link] chips.
+   (Inside .section the colour fade comes from the .section :is(...) rule.) */
 .pub-link,
 a.link-chip {
-    display: inline-block;
     padding: 0 6px;
     background: var(--blue);
     color: #fff;
     font-size: 0.85em;
     line-height: 1.5;
     white-space: nowrap;
-    transition: background 0.2s, color 0.2s;
 }
 
 .pub-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
+}
+
+a.link-chip {
+    display: inline-block;
+    margin-left: 6px;
 }
 
 /* icon in front of PAPER / BLOG / PROGRAM (drawn in the text colour) */
@@ -822,10 +769,6 @@ a.link-chip:hover {
     color: #fff;
 }
 
-a.link-chip {
-    margin-left: 6px;
-}
-
 /* PAPER: outlined (blue frame, white background, blue text); hover fills orange like the others */
 .pub-link--paper:not(:hover) {
     background: #fff;
@@ -843,11 +786,9 @@ a.link-chip {
     box-shadow: inset 0 0 0 1.5px var(--vermilion);
 }
 
-u {
-    text-decoration: none;
-    border-bottom: 2px solid var(--primary);
-    font-weight: 700;
-}
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 
 .footer {
     background: var(--bg);
@@ -870,40 +811,6 @@ u {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-}
-
-/* ":(" — a nod to the Windows blue screen. Blinks now and then;
-   a click turns it into a random happy face for a moment */
-.bsod-smile {
-    margin: 0;
-    font-family: 'JF Dot jiskan24', monospace;
-    font-weight: 400;
-    font-size: 48px;
-    line-height: 1;
-    color: #fff;
-    white-space: nowrap;
-    cursor: default; /* keep the click a secret */
-    -webkit-user-select: none;
-    user-select: none;
-}
-
-.bsod-smile.is-blinking .smile-eyes {
-    visibility: hidden;
-}
-
-.bsod-smile.is-happy {
-    animation: smile-hop 0.35s ease;
-}
-
-@keyframes smile-hop {
-    0% { transform: translateY(0); }
-    40% { transform: translateY(-8px); }
-    100% { transform: translateY(0); }
-}
-
-.mv-smile {
-    max-width: 1240px;
-    margin: -16px auto 16px;
 }
 
 .footer-list {
@@ -953,17 +860,17 @@ u {
     color: #fff;
 }
 
+/* no dragging, selecting or click actions on the QR image */
 .footer-qr {
     display: block;
-    /* no dragging, selecting or click actions on the QR image */
-    pointer-events: none;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-user-drag: none;
     width: 120px;
     height: 120px;
     flex-shrink: 0;
     image-rendering: pixelated;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 .footer-bar {
@@ -981,50 +888,38 @@ u {
     color: var(--primary);
 }
 
-@media (max-width: 600px) {
-    .footer-bar {
-        font-size: 24px;
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    /* side by side: half the row minus half the gap */
+    .concept-img-flat {
+        width: calc(50% - 10px);
+        margin: 0;
     }
-
-    .footer-block {
-        padding: 20px;
-    }
 }
 
-@media (max-width: 960px) {
-
-    /* Header Adjustment for Mobile */
-    /* .header .container uses default flex, no override needed */
-
-    /* gnav becomes fixed overlay in mobile styles below, so it leaves normal flow */
-
-}
-
-/* Responsive Mobile Menu */
-.menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 30px;
-    height: 21px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 1001;
-    padding: 0;
-}
-
-.menu-toggle span {
-    width: 100%;
-    height: 3px;
-    background-color: var(--primary);
-    transition: 0.3s;
-}
-
-/* Mobile Styles */
+/* phone menu: full-screen solid blue overlay with white links and a white close (X) */
 @media (max-width: 1100px) {
     .menu-toggle {
         display: flex;
+    }
+
+    .menu-toggle.active span {
+        background-color: #fff;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
     }
 
     .gnav {
@@ -1033,7 +928,6 @@ u {
         right: -100%;
         width: 100%;
         height: 100vh;
-        /* opened phone menu: solid blue with white text, like the blue screen */
         background: var(--blue);
         transition: 0.4s ease-in-out;
         display: flex;
@@ -1046,19 +940,6 @@ u {
         right: 0;
     }
 
-    .gnav .gnav-list a {
-        color: #fff;
-    }
-
-    .gnav .gnav-list a::after {
-        background: #fff;
-    }
-
-    /* the close (X) button sits on the blue menu, so draw it white */
-    .menu-toggle.active span {
-        background-color: #fff;
-    }
-
     .gnav-list {
         flex-direction: column;
         align-items: center;
@@ -1066,69 +947,81 @@ u {
         font-size: 1.2rem;
     }
 
-    /* Close button animation or state */
-    .menu-toggle.active span:nth-child(1) {
-        transform: translateY(9px) rotate(45deg);
+    .gnav .gnav-list a {
+        color: #fff;
     }
 
-    .menu-toggle.active span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .menu-toggle.active span:nth-child(3) {
-        transform: translateY(-9px) rotate(-45deg);
+    .gnav .gnav-list a::after {
+        background: #fff;
     }
 }
-/* --- News --- */
-.news-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
 
-.news-list li {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-    padding: 18px 0;
-    border-bottom: 1px solid rgba(15, 24, 56, 0.15);
-    font-size: 0.95em;
-    line-height: 1.7;
-}
+@media (max-width: 960px) {
+    .mv {
+        padding: 24px 14px 40px;
+    }
 
-.news-list li:first-child {
-    border-top: 1px solid rgba(15, 24, 56, 0.15);
-}
+    .mv-card {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 14px 14px 16px;
+    }
 
-.news-date {
-    flex-shrink: 0;
-    width: 120px;
-    font-family: 'JF Dot jiskan24', var(--font-heading);
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 1;
-    color: var(--accent);
-}
+    .mv-photo {
+        order: -2;
+        align-self: stretch;
+    }
 
-.news-body {
-    flex: 1;
-}
+    .mv-name {
+        order: -1;
+        align-self: flex-start;
+        margin: 8px 0 0;
+        font-size: 10vw;
+    }
 
-.news-headline {
-    display: block;
-    font-weight: 700;
-    color: var(--primary);
-}
+    /* label column as wide as its longest label ("Supervisors"), so labels and values don't overlap */
+    .mv-meta {
+        grid-template-columns: max-content 1fr;
+        column-gap: 14px;
+    }
 
-.news-sub {
-    display: block;
-    font-size: 0.88em;
-    color: var(--text-muted);
+    .mv-foot {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
 }
 
 @media (max-width: 600px) {
+    .sp-br {
+        display: inline;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
     .news-list li {
         flex-direction: column;
         gap: 4px;
+    }
+
+    /* put the period above the text (like the news list) so the text gets the full width */
+    .history-list li {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 14px;
+    }
+
+    .history-list li > span:first-child {
+        width: auto;
+    }
+
+    .footer-block {
+        padding: 20px;
+    }
+
+    .footer-bar {
+        font-size: 24px;
     }
 }
